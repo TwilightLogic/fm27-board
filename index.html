@@ -413,7 +413,7 @@ const person=(u,d)=>{if(!sq)getSq();if(S.pu!==u){S.pu=u;S.pv=S.pf=S.pc=0}const q
   if(S.pv===2){if(!q)return o+card('',sq?.bad?'球员数据没读出来，返回再点一次。':'正在读取球员数据…');
     const epl=D.tables[0]?.rows.some(r=>r[1]===t),cup=T?.games.filter(x=>T.names[x[2]]===t||T.names[x[3]]===t).map(x=>T.labels[x[1]]).find(x=>/^欧[冠联协]/.test(x)&&!/资格/.test(x)),K=[['a','全部'],['l',epl?D.tables[0].name:'联赛'],['e',t===US?'欧冠':cup||'欧战'],['c','国内杯赛']].filter(([k])=>k==='a'||part(u,k)),[k,kn]=K[S.pc]||K[0],z=k==='a'?{...q,...d}:part(u,k),n=z.st+z.sub,ok=sq.full.has(q.t)&&z.min>=LEAST&&g&&peers(g,k).length>=15;
     if(K.length>2)o+=chips('pc',K.map(x=>x[1]));
-    o+=card('',`<div class="fx b">${[...(gk?[[z.cs,'零封'],[z.ga,'失球']]:[[z.g,'进球'],[z.a,'助攻']]),[box(z.r,0,two),'评分'],[n,'出场'],[z.st,'首发'],[z.min.toLocaleString('en'),'上场分钟'],[z.pom,'全场最佳'],[z.y,'黄牌'],[z.red,'红牌']].map(([v,l])=>`<div><span class="v1 n">${v}</span><span class="s">${l}</span></div>`).join('')}</div>`);
+    o+=card('',`<div class="fx b">${[...(gk?[[z.cs,'零封'],[z.ga,'失球']]:[[z.g,'进球'],[z.a,'助攻']]),[box(z.r,0,two),'评分'],[n,'出场'],[z.st,'首发'],[z.min.toLocaleString('en'),'上场分钟'],[z.pom,'全场最佳'],[z.y,'黄牌'],[z.red,'红牌']].map(([v,l])=>`<div><span class="v1 n">${v??'–'}</span><span class="s">${l}</span></div>`).join('')}</div>`);
     o+=`<div class="duo" style="--c1:${c1}">`+(gk?z.sf?split('扑救',`扑救率 ${Math.floor(100*z.sv/z.sf)}%`,[[z.sv,'扑出'],[Math.max(0,z.sf-z.sv),'没扑到']],z.xgp==null?[]:[[z.xgp<0?'比预期多丢':'比预期少丢',Math.abs(z.xgp).toFixed(1)]]):'':z.sh?split('射门',`${Math.floor(100*z.sot/z.sh)}% 射正`,[[z.g,'进球'],[Math.max(0,z.sot-z.g),'射正没进'],[z.sh-z.sot,'没射正']],[['预期进球 xG',z.xg.toFixed(1)],...(z.pt?[['点球',z.ps+'/'+z.pt]]:[])]):'')+'</div>';
     o+=(gk?PG:PS).map(x=>comp(z,x,ok,g,k)).join('');
     return o}
